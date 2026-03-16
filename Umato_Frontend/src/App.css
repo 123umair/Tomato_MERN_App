@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+
+/* 🌐 Custom global styles using Tailwind directives */
+@layer base {
+  body {
+    @apply min-h-screen;
+    
+  }
+
+  a {
+    @apply no-underline text-inherit;
+  }
+}
+
+*{
+    font-family: Outfit;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    
+
+}
