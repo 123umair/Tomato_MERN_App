@@ -1,5 +1,5 @@
 import express from 'express'
-import { addFood } from '../controllers/foodController.js'
+import { addFood,listFood } from '../controllers/foodController.js'
 import multer from 'multer'
 
 const foodRouter = express.Router()
@@ -18,12 +18,5 @@ const upload = multer({storage:storage})
 // add food item
 foodRouter.post('/add',upload.single("image"),addFood)
 
-
-
-
-
-
-
-
-
+foodRouter.get('/listing',listFood)
 export default foodRouter

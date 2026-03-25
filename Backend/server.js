@@ -17,10 +17,17 @@ app.use(cors())
 connectDB()
 
 // api endpoints
+//Here the app.use combine the router and middlewares hrer it combine /api/food/add this endpoint in the foodRouter
 app.use('/api/food',foodRouter)
+
+app.use('/images',express.static('uploads'))
+
+
+
 app.get("/",(req,res)=>{
     res.send('API Working')
 })
+
 
 app.listen(port,()=>{
     console.log(`Server Started on http://localhost:${port}`)

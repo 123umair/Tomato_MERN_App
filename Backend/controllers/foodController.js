@@ -1,11 +1,10 @@
+
 import foodModel from "../models/foodModel.js";
 import fs from 'fs'
 
 
 
 // add food item
-
-
 
 const addFood = async (req,res) =>{
     let image_filename = `${req.file.filename}`;
@@ -26,4 +25,20 @@ const addFood = async (req,res) =>{
     }
 }
 
-export {addFood}
+
+
+
+
+// all Food listing
+
+const listFood = async()=>{
+    try {
+        
+        const foods = await foodModel.find({})
+        res.json({success:true,data:foods})
+
+    } catch (error) {
+        res.json({success:false,message:"Error"})
+    }
+}
+export {addFood,listFood}
